@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yigit’s Birthday Krillion</title>
+<style>
+:root{--bg1:#0a3358;--bg2:#020b17;--fg:#e8f4ff;--mut:#8fb0cc;--card:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--acc:#ff6b6b;
+--t0:#7aa2c4;--t1:#4fd1c5;--t2:#ff4d4d;--t3:#a78bfa;--t4:#ffd23f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg2)}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2) 70%) fixed;min-height:100vh}
+#app{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:2rem;line-height:1.1;margin:.4em 0 .2em;text-align:center}
+.sub{color:var(--mut);text-align:center;margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mut);margin-bottom:8px}
+.bar{height:10px;border-radius:6px;background:var(--card);overflow:hidden;margin-bottom:6px}
+.bar>i{display:block;height:100%;width:100%;background:var(--t1);transition:background .3s}
+.q{font-size:1.4rem;font-weight:700;margin:18px 0}
+input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--fg);font-size:1.1rem;margin-bottom:12px}
+input:focus{outline:2px solid var(--t1)}
+.tiers{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tiers li{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:.95rem}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:.85rem;color:#05121f}
+.verdict{text-align:center}
+.verdict .pts{font-size:2.6rem;font-weight:800;margin:4px 0}
+.row{margin:10px 0}
+.row h4{margin:0 0 6px;font-size:.9rem;display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 10px;border-radius:99px;border:1px solid var(--line);font-size:.88rem}
+.chip.hit{color:#05121f;font-weight:700;border-color:transparent}
+.big{font-size:1.9rem;font-weight:800;text-align:center;line-height:1.2;margin:10px 0}
+.sig{text-align:center;color:var(--mut);margin-top:-4px}
+.score{font-size:3rem;font-weight:800;text-align:center}
+.rec{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem;gap:8px}
+.rec:last-child{border:0}
+.bub{position:fixed;bottom:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh)}}
+@media (prefers-reduced-motion:reduce){.bub{display:none}}
+.hide{display:none}
+.shine{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;animation:fade 3s forwards}
+.shine::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(255,210,63,.55),rgba(255,210,63,0) 65%);animation:flash 1.2s ease-out}
+.shine::after{content:"";position:absolute;top:-20%;bottom:-20%;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,236,150,.75),transparent);transform:skewX(-20deg);animation:sweep 1.4s ease-in-out .15s}
+.spk{position:absolute;color:#ffd23f;text-shadow:0 0 8px #ffd23f;animation:tw 1.4s ease-in-out infinite}
+.shine{animation:fade5 5s forwards}
+.shine::before{background:radial-gradient(circle at 50% 40%,rgba(255,236,150,.9),rgba(255,170,0,.45) 40%,rgba(30,15,0,.75) 100%);animation:flash 2.6s ease-out}
+.shine::after{animation:sweep 1.2s ease-in-out .15s 3}
+.rays{position:absolute;left:50%;top:40%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(rgba(255,210,63,.4) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%);animation:spin 6s linear}
+.gtitle{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(2rem,10vw,4rem);font-weight:900;letter-spacing:.05em;color:#ffe680;text-shadow:0 0 12px #ffd23f,0 0 40px #ff9d00,0 0 80px #ff9d00;opacity:0;animation:zoom 3.8s cubic-bezier(.2,1.4,.4,1) forwards}
+.cf{position:absolute;top:-5%;width:8px;height:14px;animation:fall linear forwards}
+@keyframes zoom{0%{opacity:0;transform:scale(.2) rotate(-6deg)}15%{opacity:1;transform:scale(1.25)}25%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@keyframes fade5{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes spin{to{transform:rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){.rays,.cf{display:none}}
+.gold{border-color:#ffd23f;box-shadow:0 0 28px rgba(255,210,63,.55),inset 0 0 18px rgba(255,210,63,.2)}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+@keyframes sweep{to{left:130%}}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fade{0%,75%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.shine::after,.spk{display:none}}
+.pulse{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;animation:fade 2.8s forwards}
+.pulse::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(167,139,250,.6),rgba(88,28,135,.35) 45%,rgba(20,0,40,.85) 100%);animation:vio 2.6s ease-out}
+.ring{position:absolute;left:50%;top:40%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid #c4b5fd;box-shadow:0 0 24px #a78bfa,inset 0 0 24px #a78bfa;animation:ring 1.8s ease-out infinite}
+.bolt{position:absolute;color:#ddd6fe;text-shadow:0 0 14px #a78bfa,0 0 30px #7c3aed;animation:bolt .7s ease-out forwards;opacity:0}
+.shake{animation:shk .6s}
+.purple{border-color:#a78bfa;box-shadow:0 0 28px rgba(167,139,250,.6),inset 0 0 18px rgba(167,139,250,.25)}
+@keyframes vio{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(22);opacity:0}}
+@keyframes bolt{0%,30%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:scale(1)}}
+@keyframes shk{10%,90%{transform:translate(-3px,1px)}20%,80%{transform:translate(5px,-2px)}30%,50%,70%{transform:translate(-7px,3px)}40%,60%{transform:translate(7px,-3px)}}
+@media (prefers-reduced-motion:reduce){.ring,.bolt{display:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const TIERS=[{n:"Common",p:10,c:"var(--t0)"},{n:"Schooler",p:25,c:"var(--t1)"},{n:"Rare",p:50,c:"var(--t2)"},{n:"Deep cut",p:75,c:"var(--t3)"},{n:"One in a Krillion",p:100,c:"var(--t4)"}];
+const Q=[
+{p:"Name somewhere we went on a date",t:[
+ ["Taps","Cozy","Zeplin|Zeppelin"],
+ ["Neni","The Invite","Clayface","Primetime","Cinema|Sinema|Movies|Movie theater|Cinemaximum"],
+ ["Yussef Dayes concert|Yussef Dayes","Kel Diva","Toz","Ostre"],
+ ["Fazıl Say concert|Fazil Say","Kanyon","CKM","Maromi"],
+ ["Contemporary Istanbul","Tersane"]]},
+{p:"Name a movie we watched together",t:[
+ ["Primetime","Clayface"],
+ ["The Wolf of Wall Street|Wolf of Wallstreet|Wolf","The Interview|Interview"],
+ ["The Batman|Batman"],
+ ["The Invite|Invite"],
+ ["Sacrifice|The Sacrifice"]]},
+{p:"Name an inside joke (a word or a phrase)",t:[
+ ["Cinlenmek|Cin","Edzem","Tickle","Le button","Le Osman button","Osman tus"],
+ ["Nuhun gemisi"],
+ ["Ismail Kartal","Milli Piyango","Honeypot","Why not coconut","Touch ID"],
+ ["Arda Gul","Makrube","Vegemite","Blizz","Gator"],
+ ["Sunepe Ferforjesi|Sunepe|Ferforje"]]},
+{p:"Name a family member the other one has met (Annen, Annem… or just write a name)",t:[
+ ["Annem","Annen","Babam","Baban","Bero","Beren"],
+ ["Kullu","Balli","Mefis","Efe"],
+ ["Pata","Lokum"],
+ ["Anneannen","Anneannem"],
+ ["Deden"]]}
+];
+const MAX=Q.length*100,SECS=25;
+const $=s=>document.querySelector(s),app=$("#app");
+const norm=s=>s.toLowerCase().replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|a)\b/g," ").replace(/\s+/g,"").trim();
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];}for(let j=0;j<=b.length;j++)m[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length]}
+function match(q,input){const n=norm(input);if(n.length<2)return null;let best=null;
+ q.t.forEach((list,ti)=>list.forEach((item,ii)=>item.split("|").forEach(al=>{const a=norm(al);let d=null;
+  if(a===n)d=0;
+  else if(n.length>=4&&a.includes(n)&&n.length/a.length>=.6)d=.5;
+  else if(a.length>=4&&n.includes(a)&&a.length/n.length>=.5)d=.5;
+  else if(a.length>=5){const lv=lev(a,n);if(lv<=(a.length>=9?2:1))d=lv+.3}
+  if(d!==null&&(!best||d<best.d||(d===best.d&&ti>best.ti)))best={d,ti,ii}})));
+ return best}
+let qi=0,score=0,res=[],timer=null,t0=0;
+function bubbles(){for(let i=0;i<14;i++){const b=document.createElement("div");b.className="bub";const s=6+Math.random()*18;
+ b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*12}s;animation-delay:${-Math.random()*15}s`;document.body.appendChild(b)}}
+function intro(){qi=0;score=0;res=[];
+ app.innerHTML=`<h1>🦐 Yigit’s<br>Birthday Krillion</h1><p class="sub">Dive as deep as you can.</p>
+ <div class="card"><p style="margin-top:0">4 questions about <b>us</b>. Every question has lots of right answers, but the obvious ones are worth the least. Be rare, go deep.</p>
+ <p>You get <b>${SECS} seconds</b> per question.</p>
+ <ul class="tiers">${TIERS.map(t=>`<li style="border-color:${t.c}"><span style="color:${t.c};font-weight:700">${t.n}</span><b>${t.p} pts</b></li>`).join("")}</ul></div>
+ <button class="btn" id="go">Dive in</button>`;
+ $("#go").onclick=ask}
+function depth(){return Math.round(score/MAX*7000).toLocaleString()}
+function ask(){const q=Q[qi];t0=Date.now();
+ app.innerHTML=`<div class="top"><span>Question ${qi+1} / ${Q.length}</span><span>🌊 ${depth()} m · ${score} pts</span></div>
+ <div class="bar"><i id="bar"></i></div><div class="top"><span></span><span id="sec">${SECS}s</span></div>
+ <div class="q">${q.p}</div>
+ <input type="text" id="ans" placeholder="Type your answer…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+ <button class="btn" id="sub">Submit</button>`;
+ const inp=$("#ans");inp.focus();let done=false;
+ const fin=()=>{if(done)return;done=true;clearInterval(timer);reveal(inp.value.trim())};
+ $("#sub").onclick=fin;inp.onkeydown=e=>{if(e.key==="Enter")fin()};
+ clearInterval(timer);timer=setInterval(()=>{const left=Math.max(0,SECS-(Date.now()-t0)/1000);
+  $("#bar").style.width=(left/SECS*100)+"%";$("#bar").style.background=left<7?"var(--acc)":"var(--t1)";
+  $("#sec").textContent=Math.ceil(left)+"s";if(left<=0)fin()},100)}
+function rowsFor(q,m){return [4,3,2,1,0].map(ti=>`<div class="row"><h4 style="color:${TIERS[ti].c}"><span>${TIERS[ti].n}</span><span>${TIERS[ti].p} pts</span></h4><div class="chips">${q.t[ti].map((it,ii)=>{const hit=m&&m.ti===ti&&m.ii===ii;
+  return `<span class="chip${hit?" hit":""}" style="${hit?`background:${TIERS[ti].c}`:""}">${it.split("|")[0]}</span>`}).join("")}</div></div>`).join("")}
+function reveal(input){const q=Q[qi],m=input?match(q,input):null;const pts=m?TIERS[m.ti].p:0;score+=pts;
+ res.push({m,tier:m?TIERS[m.ti].n:"—",pts,c:m?TIERS[m.ti].c:"var(--mut)"});
+ const head=m?`<span class="tag" style="background:${TIERS[m.ti].c}">${TIERS[m.ti].n}</span><div class="pts">+${pts}</div>`
+  :`<span class="tag" style="background:var(--mut)">${input?"Not on the list":"Time’s up"}</span><div class="pts">+0</div>`;
+ ;
+ app.innerHTML=`<div class="top"><span>Question ${qi+1} / ${Q.length}</span><span>🌊 ${depth()} m · ${score} pts</span></div>
+ <div class="card verdict${m&&m.ti===4?" gold":m&&m.ti===3?" purple":""}">${head}${input?`<div style="color:var(--mut)">You said: “${input.replace(/</g,"&lt;")}”</div>`:""}</div>
+ 
+ <button class="btn" id="nx">${qi===Q.length-1?"Finish":"Next question"}</button>`;
+ $("#nx").onclick=()=>{qi++;qi<Q.length?ask():end()};window.scrollTo(0,0);if(m&&m.ti===4)shine();if(m&&m.ti===3)pulse()}
+function pulse(){const d=document.createElement("div");d.className="pulse";
+ for(let i=0;i<3;i++){const r=document.createElement("span");r.className="ring";r.style.animationDelay=(i*.45)+"s";d.appendChild(r)}
+ for(let i=0;i<7;i++){const b=document.createElement("span");b.className="bolt";b.textContent="⚡";
+  b.style.cssText=`left:${Math.random()*90}%;top:${Math.random()*80}%;font-size:${28+Math.random()*34}px;animation-delay:${.2+Math.random()*1.1}s`;d.appendChild(b)}
+ document.body.appendChild(d);app.classList.add("shake");
+ setTimeout(()=>{d.remove();app.classList.remove("shake")},2900)}
+function shine(){const d=document.createElement("div");d.className="shine";
+ for(let i=0;i<26;i++){const s=document.createElement("span");s.className="spk";s.textContent=Math.random()<.5?"✦":"✧";
+  s.style.cssText=`left:${Math.random()*96}%;top:${Math.random()*90}%;font-size:${12+Math.random()*20}px;animation-delay:${Math.random()*1.2}s`;d.appendChild(s)}
+ const r=document.createElement("div");r.className="rays";d.prepend(r);
+ const t=document.createElement("div");t.className="gtitle";t.textContent="ONE IN A KRILLION";d.appendChild(t);
+ for(let i=0;i<70;i++){const c=document.createElement("span");c.className="cf";c.style.cssText=`left:${Math.random()*100}%;animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*1.8}s;background:${["#ffd23f","#ffe680","#ffb300","#fff3b0"][i%4]}`;d.appendChild(c)}
+ document.body.appendChild(d);app.classList.add("shake");setTimeout(()=>app.classList.remove("shake"),650);setTimeout(()=>d.remove(),5200)}
+function end(){
+ app.innerHTML=`<div class="big">I LOVE YOU,<br>HAPPY BIRTHDAY ❤️</div><p class="sig">- Defnos</p>
+ <div class="card"><div class="top" style="justify-content:center">Your score</div><div class="score">${score} <span style="font-size:1.2rem;color:var(--mut)">/ ${MAX}</span></div>
+ <p style="text-align:center;color:var(--mut);margin:0">You dove <b style="color:var(--fg)">${depth()} m</b> of 7,000 m 🌊</p></div>
+ <div class="card">${res.map((r,i)=>`<div class="rec"><span>${i+1}. ${Q[i].p.split(" (")[0]}</span><b style="color:${r.c};white-space:nowrap">${r.tier} · ${r.pts}</b></div>`).join("")}</div>
+ <button class="btn" id="again">Dive again</button>
+ <button class="btn" id="showans" style="background:#2a5d8f;margin-top:10px">👀 Show all possible answers</button>
+ <p class="sub" style="margin:8px 0 0;font-size:.85rem">Want a better score? Dive again first, no peeking 😉</p>
+ <div id="ans-all" class="hide"></div>`;
+ $("#showans").onclick=()=>{const box=$("#ans-all");box.innerHTML=Q.map((q,i)=>`<div class="card"><b>${i+1}. ${q.p}</b>${rowsFor(q,res[i].m)}</div>`).join("");box.classList.remove("hide");$("#showans").classList.add("hide");box.scrollIntoView({behavior:"smooth"})};
+ $("#again").onclick=intro;window.scrollTo(0,0)}
+bubbles();intro();
+</script>
+</body>
+</html>
